@@ -1,0 +1,34 @@
+extends layout
+
+
+block content
+  .container.mt-4
+    h1.text-center= pageHeader.title
+    p.lead.text-center= pageHeader.strapline
+    hr
+
+
+    if locations && locations.length
+      .row
+        each location in locations
+          .col-md-4.col-sm-6.mb-4
+            .card.shadow-sm
+              .card-body
+                h5.card-title= location.name
+                p.card-text
+                  strong Address: 
+                  | #{location.address}
+                if location.facilities
+                  p.card-text
+                    strong Facilities: 
+                    | #{location.facilities.join(', ')}
+                else
+                  p.text-muted No facilities info
+                p.card-text
+                  strong Rating: 
+                  span.text-warning #{location.rating} ★
+                a.btn.btn-primary.btn-sm(href="/location") View Details
+    else
+      p.text-muted.text-center No locations found nearby.
+
+

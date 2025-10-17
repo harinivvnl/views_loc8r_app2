@@ -1,0 +1,33 @@
+extends layout
+include sharedHTMLfunctions
+
+
+block content
+  .row
+    .col-xs-12
+      h1 #{pageHeader.title}
+      p.lead #{pageHeader.strapline}
+
+
+  if locations && locations.length
+    .row
+      each location in locations
+        .col-xs-12.col-sm-6.col-md-4
+          .card.mb-3.shadow-sm
+            .card-body
+              h4.card-title #{location.name}
+              p.card-text #{location.address}
+              p
+                strong Facilities:
+                | #{location.facilities.join(', ')}
+              p
+                strong Rating:
+                +outputRating(location.rating)
+              p
+                small.text-muted Distance: #{location.distance}
+              a.btn.btn-primary(href="/location") View details
+  else
+    p No locations found nearby.
+
+
+

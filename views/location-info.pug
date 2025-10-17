@@ -1,0 +1,43 @@
+extends layout
+include sharedHTMLfunctions
+
+
+block content
+  .row
+    .col-xs-12.col-md-8
+      h1 #{location.name}
+      p #{location.address}
+
+
+      p
+        strong Rating:
+        +outputRating(location.rating)
+
+
+      h3 Facilities
+      ul
+        each facility in location.facilities
+          li= facility
+
+
+      h3 Opening Times
+      ul
+        each time in location.openingTimes
+          if time.closed
+            li #{time.days}: Closed
+          else
+            li #{time.days}: #{time.opening} - #{time.closing}
+
+
+      h3 Reviews
+      if location.reviews && location.reviews.length
+        each review in location.reviews
+          .card.mb-3
+            .card-body
+              h5 #{review.author}
+              +outputRating(review.rating)
+              p.text-muted #{review.timestamp}
+              p #{review.reviewText}
+      else
+        p No reviews yet.
+      a.btn.btn-primary(href="/location/review/new") Add Review

@@ -1,0 +1,16 @@
+//- sharedHTMLfunctions.pug
+
+
+//- Mixin to display star rating
+mixin outputRating(rating)
+  if rating
+    span
+      - for (var i = 1; i <= 5; i++)
+        if i <= rating
+          span.text-warning ★
+        else
+          span.text-muted ☆
+  else
+    span.text-muted No rating
+
+
